@@ -18,6 +18,8 @@ class SIPSDKMediaConfig {
   final int? aecEchoMode;
   final int? aecCngMode;
   final int? aecEliminationTime;
+  /// 使用 WebRTC AEC3（16k/32k/48k，算力好的设备用；8k 自动回退 AECM）
+  final bool? aec3Enable;
   final SIPSDKMediaH264Fmtp? h264Fmtp;
   final SIPSDKVideoDecodeConfig? decodeConfig;
   final SIPSDKVideoEncodeConfig? encodeConfig;
@@ -38,6 +40,7 @@ class SIPSDKMediaConfig {
     this.aecEchoMode = 3,
     this.aecCngMode = 0,
     this.aecEliminationTime = 50,
+    this.aec3Enable = true,
     SIPSDKMediaH264Fmtp? h264Fmtp,
     SIPSDKVideoDecodeConfig? decodeConfig,
     SIPSDKVideoEncodeConfig? encodeConfig,
@@ -83,6 +86,7 @@ class SIPSDKMediaConfig {
         'aecEchoMode': aecEchoMode,
         'aecCngMode': aecCngMode,
         'aecEliminationTime': aecEliminationTime,
+        'aec3Enable': aec3Enable,
         'h264Fmtp': h264Fmtp?.toJson(),
         'decodeConfig': decodeConfig?.toJson(),
         'encodeConfig': encodeConfig?.toJson(),
@@ -105,6 +109,7 @@ class SIPSDKMediaConfig {
       aecEchoMode: json['aecEchoMode'] as int?,
       aecCngMode: json['aecCngMode'] as int?,
       aecEliminationTime: json['aecEliminationTime'] as int?,
+      aec3Enable: json['aec3Enable'] as bool?,
       h264Fmtp: json['h264Fmtp'] != null
           ? SIPSDKMediaH264Fmtp.fromJson(json['h264Fmtp'])
           : null,

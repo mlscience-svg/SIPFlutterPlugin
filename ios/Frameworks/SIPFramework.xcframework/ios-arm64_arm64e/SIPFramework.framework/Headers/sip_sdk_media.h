@@ -130,6 +130,7 @@ extern "C"
         unsigned decode_max_height;                                 // 解码支持最大高度 (默认 480)
         sdk_bool_t combin_sps_pps_idr;                              // 组合sps pps idr (默认 SDK_FALSE)
         sip_sdk_media_h264_fmtp h264_fmtp;                          // H264 fmtp
+        sdk_bool_t aec3_enable;                                     // 使用 WebRTC AEC3（16k/32k/48k；8k 自动回退 AECM）
     } sip_sdk_media_config;
 
     typedef struct sip_sdk_media_connect_param

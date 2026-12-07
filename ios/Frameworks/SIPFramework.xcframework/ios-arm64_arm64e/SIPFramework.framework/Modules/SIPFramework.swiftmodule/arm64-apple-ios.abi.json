@@ -14070,7 +14070,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(audioOnlyCallConfirmed:audioClockRate:micGain:speakerGain:nsEnable:agcEnable:agcMaxGain:agcIncrement:agcDecrement:agcLevel:aecEnable:aecEchoMode:aecCngMode:aecEliminationTime:notEnableEncode:notEnableDecode:decodeMaxWidth:decodeMaxHeight:combinSpsPpsIdr:profileLevelId:packetizationMode:)",
+            "printedName": "init(audioOnlyCallConfirmed:audioClockRate:micGain:speakerGain:nsEnable:agcEnable:agcMaxGain:agcIncrement:agcDecrement:agcLevel:aecEnable:aecEchoMode:aecCngMode:aecEliminationTime:aec3Enable:notEnableEncode:notEnableDecode:decodeMaxWidth:decodeMaxHeight:combinSpsPpsIdr:profileLevelId:packetizationMode:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -14192,6 +14192,13 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "UInt32",
                 "printedName": "Swift.UInt32",
                 "hasDefaultArg": true,
@@ -14243,8 +14250,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:12SIPFramework17SIPSDKMediaConfigV22audioOnlyCallConfirmed0D9ClockRate7micGain07speakerK08nsEnable03agcN00o3MaxK00O9Increment0O9Decrement0O5Level03aecN00T8EchoMode0t3CngV00T15EliminationTime03notN6Encode0zN6Decode06decodeP5Width06decodeP6Height15combinSpsPpsIdr07profileS2Id013packetizationV0ACSb_s5Int32VS2fS2bA3ZSfSbA2Zs5Int16VS2bs6UInt32VA2_SbSSSgA3_tcfc",
-            "mangledName": "$s12SIPFramework17SIPSDKMediaConfigV22audioOnlyCallConfirmed0D9ClockRate7micGain07speakerK08nsEnable03agcN00o3MaxK00O9Increment0O9Decrement0O5Level03aecN00T8EchoMode0t3CngV00T15EliminationTime03notN6Encode0zN6Decode06decodeP5Width06decodeP6Height15combinSpsPpsIdr07profileS2Id013packetizationV0ACSb_s5Int32VS2fS2bA3ZSfSbA2Zs5Int16VS2bs6UInt32VA2_SbSSSgA3_tcfc",
+            "usr": "s:12SIPFramework17SIPSDKMediaConfigV22audioOnlyCallConfirmed0D9ClockRate7micGain07speakerK08nsEnable03agcN00o3MaxK00O9Increment0O9Decrement0O5Level03aecN00T8EchoMode0t3CngV00T15EliminationTime04aec3N003notN6Encode03notN6Decode06decodeP5Width06decodeP6Height15combinSpsPpsIdr07profileS2Id013packetizationV0ACSb_s5Int32VS2fS2bA_A_A_SfSbA_A_s5Int16VS3bs6UInt32VA3_SbSSSgA4_tcfc",
+            "mangledName": "$s12SIPFramework17SIPSDKMediaConfigV22audioOnlyCallConfirmed0D9ClockRate7micGain07speakerK08nsEnable03agcN00o3MaxK00O9Increment0O9Decrement0O5Level03aecN00T8EchoMode0t3CngV00T15EliminationTime04aec3N003notN6Encode03notN6Decode06decodeP5Width06decodeP6Height15combinSpsPpsIdr07profileS2Id013packetizationV0ACSb_s5Int32VS2fS2bA_A_A_SfSbA_A_s5Int16VS3bs6UInt32VA3_SbSSSgA4_tcfc",
             "moduleName": "SIPFramework",
             "declAttributes": [
               "AccessControl"
@@ -15789,217 +15796,238 @@
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 2858,
+      "offset": 2883,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 2897,
+      "offset": 2922,
       "length": 5,
       "value": "16000"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "FloatLiteral",
-      "offset": 2929,
+      "offset": 2954,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "FloatLiteral",
-      "offset": 2963,
+      "offset": 2988,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 2993,
+      "offset": 3018,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 3025,
+      "offset": 3050,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3059,
+      "offset": 3084,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3093,
+      "offset": 3118,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3126,
+      "offset": 3151,
       "length": 2,
       "value": "40"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3156,
+      "offset": 3181,
       "length": 4,
       "value": "4000"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 3188,
+      "offset": 3213,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3223,
+      "offset": 3248,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3254,
+      "offset": 3279,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3293,
+      "offset": 3318,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 3329,
+      "offset": 3349,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3387,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 3368,
+      "offset": 3426,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3408,
+      "offset": 3466,
       "length": 4,
       "value": "1920"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 3448,
+      "offset": 3506,
       "length": 4,
       "value": "1080"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "BooleanLiteral",
-      "offset": 3486,
+      "offset": 3544,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 4984,
+      "offset": 5079,
       "length": 43,
       "value": "\"Codec initialized with UUID: \""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 5026,
+      "offset": 5121,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 5143,
+      "offset": 5238,
       "length": 29,
       "value": "\"Error: configPointer is nil\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 5527,
+      "offset": 5622,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 6339,
+      "offset": 6434,
       "length": 71,
       "value": "\"Deinitializing codec with user data: \""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 6409,
+      "offset": 6504,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 6601,
+      "offset": 6696,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 8482,
+      "offset": 8577,
       "length": 41,
       "value": "\"Audio media stream write thread created\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "IntegerLiteral",
-      "offset": 8683,
+      "offset": 8778,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 9157,
+      "offset": 9252,
       "length": 43,
       "value": "\"Audio media stream write thread destroyed\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 9371,
+      "offset": 9466,
       "length": 40,
       "value": "\"Audio media stream read thread created\""
     },
     {
       "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10346,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11018,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/project\/ios\/SIPSDKExample\/SIPFramework\/SIP\/SIPMediaHandle.swift",
       "kind": "StringLiteral",
-      "offset": 10943,
+      "offset": 11246,
       "length": 42,
       "value": "\"Audio media stream read thread destroyed\""
     },

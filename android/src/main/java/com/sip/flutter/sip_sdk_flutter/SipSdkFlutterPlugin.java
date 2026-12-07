@@ -354,11 +354,16 @@ public class SipSdkFlutterPlugin implements FlutterPlugin, MethodCallHandler, Ac
             mediaConfig.aecEchoMode = MapUtils.get(mediaDict, "aecEchoMode", 3);
             mediaConfig.aecCngMode = MapUtils.get(mediaDict, "aecCngMode", 1);
             mediaConfig.aecEliminationTime = MapUtils.get(mediaDict, "aecEliminationTime", (short) 30);
+            mediaConfig.aec3Enable = MapUtils.get(mediaDict, "aec3Enable", false);
             // 系统有 AEC 时关闭 SDK 自带的 AECM：AECM 把 30ms 当作声卡延时写死，
             // 与实际播放/采集链路对不上，远端声音大时会压制本端话筒。系统 AEC
             // 跟随设备自身延迟，兼容不同手机；没有系统 AEC 的机型仍保留 SDK AECM。
             if (AudioRecorder.isPlatformAecAvailable()) {
                 mediaConfig.aecEnable = false;
+                // 系统语音链（VOICE_COMMUNICATION）已做 NS/AGC，SDK 侧不再重复处理；
+                // GTCRN/AGC2 只对没有系统处理的机型生效
+                mediaConfig.nsEnable = false;
+                mediaConfig.agcEnable = false;
             }
 
             Map<String, Object> decodeConfig = MapUtils.get(mediaDict, "decodeConfig", new HashMap<>());
@@ -445,11 +450,16 @@ public class SipSdkFlutterPlugin implements FlutterPlugin, MethodCallHandler, Ac
             mediaConfig.aecEchoMode = MapUtils.get(mediaDict, "aecEchoMode", 3);
             mediaConfig.aecCngMode = MapUtils.get(mediaDict, "aecCngMode", 1);
             mediaConfig.aecEliminationTime = MapUtils.get(mediaDict, "aecEliminationTime", (short) 30);
+            mediaConfig.aec3Enable = MapUtils.get(mediaDict, "aec3Enable", false);
             // 系统有 AEC 时关闭 SDK 自带的 AECM：AECM 把 30ms 当作声卡延时写死，
             // 与实际播放/采集链路对不上，远端声音大时会压制本端话筒。系统 AEC
             // 跟随设备自身延迟，兼容不同手机；没有系统 AEC 的机型仍保留 SDK AECM。
             if (AudioRecorder.isPlatformAecAvailable()) {
                 mediaConfig.aecEnable = false;
+                // 系统语音链（VOICE_COMMUNICATION）已做 NS/AGC，SDK 侧不再重复处理；
+                // GTCRN/AGC2 只对没有系统处理的机型生效
+                mediaConfig.nsEnable = false;
+                mediaConfig.agcEnable = false;
             }
 
             Map<String, Object> decodeConfig = MapUtils.get(mediaDict, "decodeConfig", new HashMap<>());
