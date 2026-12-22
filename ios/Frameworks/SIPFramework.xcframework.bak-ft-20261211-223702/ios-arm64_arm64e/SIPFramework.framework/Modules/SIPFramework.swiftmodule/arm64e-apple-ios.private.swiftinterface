@@ -1,0 +1,311 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)
+// swift-module-flags: -target arm64e-apple-ios15.6 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SIPFramework
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.2
+import AVFoundation
+import CommonCrypto
+import CoreMedia
+import Foundation
+@_exported import SIPFramework
+import Security
+import Swift
+import SwiftUI
+import VideoToolbox
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension Foundation.NSNotification.Name {
+  public static let CAMERA_STATE_CHANGE: Foundation.Notification.Name
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class CameraCaptureManager : ObjectiveC.NSObject {
+  public static let shared: SIPFramework.CameraCaptureManager
+  public var isRunning: Swift.Bool {
+    get
+  }
+  public func start(index: Swift.Int, width: Swift.Int, height: Swift.Int)
+  public func stop()
+  public func switchCamera()
+  public func addConsumer(id: Foundation.UUID, handler: @escaping (CoreMedia.CMSampleBuffer) -> Swift.Void)
+  public func removeConsumer(_ id: Foundation.UUID)
+  public var currentWidth: Swift.Int32 {
+    get
+  }
+  public var currentHeight: Swift.Int32 {
+    get
+  }
+  @objc deinit
+}
+extension SIPFramework.CameraCaptureManager : AVFoundation.AVCaptureVideoDataOutputSampleBufferDelegate {
+  @objc dynamic public func captureOutput(_: AVFoundation.AVCaptureOutput, didOutput sampleBuffer: CoreMedia.CMSampleBuffer, from _: AVFoundation.AVCaptureConnection)
+}
+@_hasMissingDesignatedInitializers public class EncoderConfig {
+  public var width: Swift.Int32
+  public var height: Swift.Int32
+  public var fps: Swift.Int32
+  public var bps: Swift.Int32
+  public var minBps: Swift.Int32
+  public var maxBps: Swift.Int32
+  @objc deinit
+}
+extension Foundation.NSNotification.Name {
+  public static let VIDEO_LAYER_READY: Foundation.Notification.Name
+  public static let REMOTE_VIDEO_FRAME_READY: Foundation.Notification.Name
+}
+@_hasMissingDesignatedInitializers final public class RemoteVideoFrameCenter {
+  public static let shared: SIPFramework.RemoteVideoFrameCenter
+  final public var latestPixelBuffer: CoreVideo.CVPixelBuffer? {
+    get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class H264Encoder {
+  public static var econfig: SIPFramework.EncoderConfig
+  @objc deinit
+}
+public typealias OnLogCallback = @convention(c) (Swift.Int32, Swift.UnsafePointer<Swift.CChar>?, Swift.Int32) -> Swift.Void
+public typealias OnInitCompleted = @convention(c) (Swift.Int32, Swift.UnsafePointer<Swift.CChar>?) -> Swift.Void
+public typealias OnStopCompleted = @convention(c) () -> Swift.Void
+public typealias OnRegistrarState = @convention(c) (Swift.Int32) -> Swift.Void
+public typealias OnIncomingCall = @convention(c) (SIPFramework.sip_sdk_call_param) -> Swift.Void
+public typealias OnFindIncoming = @convention(c) (Swift.UnsafeMutablePointer<Swift.Int32>?, SIPFramework.sip_sdk_find_incoming_param) -> Swift.Void
+public typealias OnDtmfInfo = @convention(c) (SIPFramework.sip_sdk_dtmf_info_param) -> Swift.Void
+public typealias OnMessage = @convention(c) (SIPFramework.sip_sdk_message_param) -> Swift.Void
+public typealias OnMessageState = @convention(c) (Swift.Int32, SIPFramework.sip_sdk_message_param) -> Swift.Void
+public typealias OnCallState = @convention(c) (SIPFramework.sip_sdk_call_status_param) -> Swift.Void
+public typealias ExpireWarningCallback = @convention(c) (_DarwinFoundation2.time_t, _DarwinFoundation2.time_t) -> Swift.Void
+public typealias ActivityCheckCallback = @convention(c) () -> Swift.Void
+public typealias OnFTOffer = @convention(c) (Swift.UnsafePointer<SIPFramework.sip_sdk_ft_offer_param>?) -> Swift.Void
+public typealias OnFTRequest = @convention(c) (Swift.UnsafePointer<SIPFramework.sip_sdk_ft_request_info>?) -> Swift.Void
+public typealias OnFTRequestResult = @convention(c) (Swift.UInt64, Swift.Int32, Swift.UnsafePointer<Swift.CChar>?) -> Swift.Void
+public typealias OnFTProgress = @convention(c) (Swift.UnsafePointer<SIPFramework.sip_sdk_ft_progress>?) -> Swift.Void
+public typealias OnFTComplete = @convention(c) (Swift.UnsafePointer<SIPFramework.sip_sdk_ft_complete_param>?) -> Swift.Void
+public enum SIPDTMFInfoType : Swift.Int32 {
+  case rfc2833
+  case info
+  case custom
+  public init?(rawValue: Swift.Int32)
+  public typealias RawValue = Swift.Int32
+  public var rawValue: Swift.Int32 {
+    get
+  }
+}
+public struct SIPFindIncomingParam {
+  public let transportType: Swift.Int32
+  public let transportName: Swift.String
+  public let toDomain: Swift.String
+  public let toUsername: Swift.String
+  public let fromDomain: Swift.String
+  public let fromUsername: Swift.String
+  public let requestDomain: Swift.String
+  public let requestUsername: Swift.String
+  public init(cParam: SIPFramework.sip_sdk_find_incoming_param)
+}
+public struct SIPDTMFInfoParam {
+  public let type: SIPFramework.SIPDTMFInfoType?
+  public let rawType: Swift.Int32
+  public let callUuid: Swift.UInt64
+  public let contentType: Swift.String?
+  public let content: Swift.String?
+  public init(cParam: SIPFramework.sip_sdk_dtmf_info_param)
+}
+public struct SIPSDKCallbacks {
+  public init(onLogCallback: SIPFramework.OnLogCallback? = nil, onInitCompleted: SIPFramework.OnInitCompleted? = nil, onStopCompleted: SIPFramework.OnStopCompleted? = nil, onRegistrarState: SIPFramework.OnRegistrarState? = nil, onIncomingCall: SIPFramework.OnIncomingCall? = nil, onFindIncoming: SIPFramework.OnFindIncoming? = nil, onDtmfInfo: SIPFramework.OnDtmfInfo? = nil, onMessage: SIPFramework.OnMessage? = nil, onMessageState: SIPFramework.OnMessageState? = nil, onCallState: SIPFramework.OnCallState? = nil, onExpireWarning: SIPFramework.ExpireWarningCallback? = nil, onActivityCheck: SIPFramework.ActivityCheckCallback? = nil)
+}
+public struct STUNConfig {
+  public var enable: Swift.Int32
+  public var servers: [Swift.String]
+  public var enableIPv6: Swift.Int32
+  public init(servers: [Swift.String], enableIPv6: Swift.Bool, enable: Swift.Bool = true)
+}
+public struct SIPSDKConfig {
+  public var logLevel: Swift.Int32
+  public var port: Swift.UInt32
+  public var userAgent: Swift.String?
+  public var workerThreadCount: Swift.Int32
+  public var updateRoute: Swift.Int32
+  public var enableVideo: Swift.Int32
+  public var sdkObserver: SIPFramework.SIPSDKCallbacks
+  public var allowMultipleConnections: Swift.Int32
+  public var domainNameDirectRegistrar: Swift.Int32
+  public var doesItSupportBroadcast: Swift.Int32
+  public var customSessionName: Swift.String?
+  public var localCallUpdateTime: Swift.Int32
+  public var stunConfig: SIPFramework.STUNConfig?
+  public init(publicAddr _: Swift.String? = nil, logLevel: Swift.Int32 = 4, port: Swift.UInt32 = 5060, userAgent: Swift.String? = "", workerThreadCount: Swift.Int32 = 1, updateRoute: Swift.Bool = false, enableVideo: Swift.Bool = true, sdkObserver: SIPFramework.SIPSDKCallbacks = SIPSDKCallbacks(), allowMultipleConnections: Swift.Bool = false, domainNameDirectRegistrar: Swift.Bool = false, doesItSupportBroadcast: Swift.Bool = false, customSessionName: Swift.String? = "", localCallUpdateTime: Swift.Int32 = 60, stunConfig: SIPFramework.STUNConfig? = nil)
+}
+public struct REGLocalConfig {
+  public var transport: Swift.String?
+  public var port: Swift.UInt32
+  public var username: Swift.String?
+  public var boundAddr: Swift.String?
+  public var publicAddr: Swift.String?
+  public var enableStreamControl: Swift.Int32
+  public var streamElapsed: Swift.Int32
+  public var lockCodec: Swift.UInt32
+  public init(transport: Swift.String? = nil, username: Swift.String? = nil, port: Swift.UInt32 = 0, boundAddr: Swift.String? = nil, publicAddr: Swift.String? = nil, enableStreamControl: Swift.Bool = false, streamElapsed: Swift.Int32 = 0, lockCodec: Swift.UInt32 = 0)
+}
+public struct TURNConfig {
+  public var enable: Swift.Int32
+  public var server: Swift.String?
+  public var realm: Swift.String?
+  public var username: Swift.String?
+  public var password: Swift.String?
+  public init(enable: Swift.Bool = false, server: Swift.String? = nil, realm: Swift.String? = nil, username: Swift.String? = nil, password: Swift.String? = nil)
+}
+public struct REGConfig {
+  public var domain: Swift.String?
+  public var username: Swift.String?
+  public var password: Swift.String?
+  public var transport: Swift.String?
+  public var serverAddr: Swift.String?
+  public var serverPort: Swift.UInt32
+  public var headers: [(key: Swift.String, value: Swift.String)]?
+  public var proxy: Swift.String?
+  public var proxyPort: Swift.UInt32
+  public var srtpKeying: Swift.Int32
+  public var enableStreamControl: Swift.Int32
+  public var streamElapsed: Swift.Int32
+  public var lockCodec: Swift.UInt32
+  public var turnConfig: SIPFramework.TURNConfig?
+  public init(domain: Swift.String? = nil, username: Swift.String? = nil, password: Swift.String? = nil, transport: Swift.String? = nil, serverAddr: Swift.String? = nil, serverPort: Swift.UInt32 = 0, headers: [(key: Swift.String, value: Swift.String)]? = nil, proxy: Swift.String? = nil, proxyPort: Swift.UInt32 = 0, srtpKeying: Swift.Bool = false, enableStreamControl: Swift.Bool = false, streamElapsed: Swift.Int32 = 0, lockCodec: Swift.UInt32 = 0, turnConfig: SIPFramework.TURNConfig? = nil)
+}
+public struct CallParam {
+  public var type: Swift.Int32
+  public var username: Swift.String?
+  public var remoteIp: Swift.String?
+  public var headers: [(key: Swift.String, value: Swift.String)]?
+  public var callUuid: Swift.UInt64?
+  public var transmitVideo: Swift.Int32
+  public var transmitSound: Swift.Int32
+  public init(type: Swift.Int32 = 2, username: Swift.String? = nil, remoteIp: Swift.String? = nil, headers: [(key: Swift.String, value: Swift.String)]? = nil, callUuid: Swift.UInt64? = 0, transmitVideo: Swift.Bool = true, transmitSound: Swift.Bool = true)
+}
+public struct MessageParam {
+  public var type: Swift.Int32
+  public var content: Swift.String
+  public var username: Swift.String?
+  public var remoteIp: Swift.String?
+  public init(type: Swift.Int32 = 2, content: Swift.String = "", username: Swift.String? = nil, remoteIp: Swift.String? = nil)
+}
+public struct SIPFTCallbacks {
+  public init(onFTOffer: SIPFramework.OnFTOffer? = nil, onFTRequest: SIPFramework.OnFTRequest? = nil, onFTRequestResult: SIPFramework.OnFTRequestResult? = nil, onFTProgress: SIPFramework.OnFTProgress? = nil, onFTComplete: SIPFramework.OnFTComplete? = nil)
+}
+public struct SIPFTFileMeta {
+  public let name: Swift.String
+  public let size: Swift.UInt64
+  public let extra: Swift.String
+  public init(cMeta: SIPFramework.sip_sdk_ft_file_meta)
+}
+public struct SIPFTOfferParam {
+  public let ftId: Swift.UInt64
+  public let accUuid: Swift.UInt64
+  public let username: Swift.String
+  public let remoteIp: Swift.String
+  public let file: SIPFramework.SIPFTFileMeta
+  public init(cParam: SIPFramework.sip_sdk_ft_offer_param)
+}
+public struct SIPFTRequestInfo {
+  public let reqId: Swift.UInt64
+  public let accUuid: Swift.UInt64
+  public let username: Swift.String
+  public let remoteIp: Swift.String
+  public let file: SIPFramework.SIPFTFileMeta
+  public init(cParam: SIPFramework.sip_sdk_ft_request_info)
+}
+public struct SIPFTProgress {
+  public let ftId: Swift.UInt64
+  public let state: Swift.Int32
+  public let bytesTotal: Swift.UInt64
+  public let bytesDone: Swift.UInt64
+  public let percent: Swift.Int32
+  public let activeSessions: Swift.UInt32
+  public init(cParam: SIPFramework.sip_sdk_ft_progress)
+}
+public struct SIPFTCompleteParam {
+  public let ftId: Swift.UInt64
+  public let role: Swift.Int32
+  public let error: Swift.Int32
+  public let bytesTransferred: Swift.UInt64
+  public let elapsedMs: Swift.UInt32
+  public let fileName: Swift.String
+  public let savePath: Swift.String
+  public init(cParam: SIPFramework.sip_sdk_ft_complete_param)
+}
+public struct SIPFTConfig {
+  public var enable: Swift.Int32
+  public var maxSessions: Swift.UInt32
+  public var windowSize: Swift.UInt32
+  public var chunkSize: Swift.UInt32
+  public var initialRtoMs: Swift.UInt32
+  public var rtoMinMs: Swift.UInt32
+  public var maxRetransmit: Swift.UInt32
+  public var sessionTimeoutMs: Swift.UInt32
+  public var answerTimeoutMs: Swift.UInt32
+  public var connectTimeoutMs: Swift.UInt32
+  public var inactiveTimeoutMs: Swift.UInt32
+  public var burstMax: Swift.UInt32
+  public var sendIntervalMs: Swift.UInt32
+  public var kcpSndwnd: Swift.UInt32
+  public var kcpRcvwnd: Swift.UInt32
+  public var kcpMaxWaitsnd: Swift.UInt32
+  public var kcpDisableCc: Swift.Int32
+  public var stun: SIPFramework.STUNConfig?
+  public var turn: SIPFramework.TURNConfig?
+  public var enableIpv6: Swift.Int32
+  public var defaultSaveDir: Swift.String?
+  public init(enable: Swift.Bool = false, maxSessions: Swift.UInt32 = 0, windowSize: Swift.UInt32 = 0, chunkSize: Swift.UInt32 = 0, initialRtoMs: Swift.UInt32 = 0, rtoMinMs: Swift.UInt32 = 0, maxRetransmit: Swift.UInt32 = 0, sessionTimeoutMs: Swift.UInt32 = 0, answerTimeoutMs: Swift.UInt32 = 0, connectTimeoutMs: Swift.UInt32 = 0, inactiveTimeoutMs: Swift.UInt32 = 0, burstMax: Swift.UInt32 = 0, sendIntervalMs: Swift.UInt32 = 0, kcpSndwnd: Swift.UInt32 = 0, kcpRcvwnd: Swift.UInt32 = 0, kcpMaxWaitsnd: Swift.UInt32 = 0, kcpDisableCc: Swift.Bool = false, stun: SIPFramework.STUNConfig? = nil, turn: SIPFramework.TURNConfig? = nil, enableIpv6: Swift.Bool = false, defaultSaveDir: Swift.String? = nil)
+}
+@_hasMissingDesignatedInitializers public class SIPHandle {
+  public static func initSDK(baseUrl: Swift.String, clientId: Swift.String, clientSecret: Swift.String, config: SIPFramework.SIPSDKConfig, mediaConfig: SIPFramework.SIPSDKMediaConfig)
+  public static func initToken(token: Swift.String, clientId: Swift.String, clientSecret: Swift.String, config: SIPFramework.SIPSDKConfig, mediaConfig: SIPFramework.SIPSDKMediaConfig)
+  public static func destroy()
+  public static func localAccount(localConfig: SIPFramework.REGLocalConfig)
+  public static func remoteAccount(config: SIPFramework.REGConfig)
+  public static func delRemoteAccount()
+  public static func call(param: SIPFramework.CallParam) -> Swift.UInt64
+  public static func answer(code: Swift.UInt32, callUuid: Swift.UInt64)
+  public static func sendDtmfInfo(type: Swift.Int32, callUuid: Swift.UInt64, content: Swift.String)
+  public static func sendDtmfInfo(type: SIPFramework.SIPDTMFInfoType, callUuid: Swift.UInt64, content: Swift.String)
+  public static func sendMessage(param: SIPFramework.MessageParam)
+  public static func hangup(code: Swift.UInt32, callUuid: Swift.UInt64)
+  public static func dump()
+  public static func removeLicense()
+  public static func handleIpChange(restart: Swift.Bool, restartDelay: Swift.UInt32)
+  public static func setStunConfig(_ config: SIPFramework.STUNConfig) -> Swift.Int32
+  public static func setFTConfig(config: SIPFramework.SIPFTConfig, callbacks: SIPFramework.SIPFTCallbacks) -> Swift.Int32
+  public static func sendFile(accUuid: Swift.UInt64, username: Swift.String?, remoteIp: Swift.String?, filePath: Swift.String, extra: Swift.String?) -> (code: Swift.Int32, ftId: Swift.UInt64)
+  public static func requestFile(accUuid: Swift.UInt64, username: Swift.String?, remoteIp: Swift.String?, fileName: Swift.String, extra: Swift.String?) -> (code: Swift.Int32, reqId: Swift.UInt64)
+  public static func respondRequest(reqId: Swift.UInt64, accept: Swift.Bool, filePath: Swift.String?) -> Swift.Int32
+  public static func acceptFile(ftId: Swift.UInt64, savePath: Swift.String?) -> Swift.Int32
+  public static func rejectFile(ftId: Swift.UInt64, reason: Swift.String?) -> Swift.Int32
+  public static func cancelFile(ftId: Swift.UInt64) -> Swift.Int32
+  public static func getFileState(ftId: Swift.UInt64) -> Swift.Int32
+  @objc deinit
+}
+public struct VideoMediaConfig {
+}
+public struct SIPSDKMediaH264Fmtp {
+}
+public struct SIPSDKMediaConfig {
+  public init(audioOnlyCallConfirmed: Swift.Bool = false, audioClockRate: Swift.Int32 = 16000, micGain: Swift.Float = 1.0, speakerGain: Swift.Float = 1.0, nsEnable: Swift.Bool = true, agcEnable: Swift.Bool = true, agcMaxGain: Swift.Int32 = 10, agcIncrement: Swift.Int32 = 3, agcDecrement: Swift.Int32 = 40, agcLevel: Swift.Float = 4000, aecEnable: Swift.Bool = true, aecEchoMode: Swift.Int32 = 3, aecCngMode: Swift.Int32 = 1, aecEliminationTime: Swift.Int16 = 30, aec3Enable: Swift.Bool = true, notEnableEncode: Swift.Bool = false, notEnableDecode: Swift.Bool = false, decodeMaxWidth: Swift.UInt32 = 1920, decodeMaxHeight: Swift.UInt32 = 1080, combinSpsPpsIdr: Swift.Bool = false, profileLevelId: Swift.String? = nil, packetizationMode: Swift.String? = nil)
+}
+@_hasMissingDesignatedInitializers public class PCMPlayer {
+  public static let instance: SIPFramework.PCMPlayer
+  public func speakerEnabled() -> Swift.Bool
+  public func setSpeaker(enabled: Swift.Bool)
+  public func start()
+  public func stop()
+  public func put(data: Foundation.Data)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class PCMRecorder {
+  public static let instance: SIPFramework.PCMRecorder
+  public func muteEnabled() -> Swift.Bool
+  public func setMute(enabled: Swift.Bool)
+  public func start()
+  public func stop()
+  public func getPCM() -> Foundation.Data?
+  @objc deinit
+}
+extension SIPFramework.SIPDTMFInfoType : Swift.Equatable {}
+extension SIPFramework.SIPDTMFInfoType : Swift.Hashable {}
+extension SIPFramework.SIPDTMFInfoType : Swift.RawRepresentable {}
